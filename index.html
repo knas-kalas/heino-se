@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengt Heinö</title>
+<meta name="description" content="Bengt Heinö, skulptör/konstnär. Född 1945 i Filipstad, sedan 1967 bosatt i Göteborg.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE occasion, hushed: en konstnärs egen sida
+   IDEA en utställningskatalog, med ett mörkt patinerat bronsfält som omslag
+   PICTURE ett livsband i rätt tidsskala 1945 till idag: Hällefors, Göteborg, stipendierna
+   COLOUR vit grund, svart text, patinagrönt fält, stengrått plan, brons som accent
+   TYPE Instrument Serif + Instrument Sans
+   LAYOUT namn överst i det gröna fältet, bandet i full bredd under; därunder rubrik vänster, innehåll höger. Mobil: allt staplat */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-400.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-400.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121514);--ink:light-dark(#1a1c1b,#ecebe7);--soft:light-dark(#5a5f5c,#a7aca9);--rule:light-dark(#d9d8d3,#2c3230);--field:light-dark(#1f4a44,#173a35);--fieldink:#f3f1ea;--fieldsoft:#b9cdc7;--stone:light-dark(#eeece7,#1a1e1d);--bronze:light-dark(#a8712c,#d29a52);--early:#7fa79d;--late:#d9bd90;--barink:#10221f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(28px,4vw,64px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--field);color:var(--fieldink)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-bottom:clamp(36px,6vw,88px)}
+.mark{font-family:"Instrument Serif",Georgia,serif;font-size:22px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--fieldsoft);padding-block:6px;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--fieldink);text-decoration:underline;text-underline-offset:4px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(56px,11vw,144px);line-height:.95;letter-spacing:-.02em;margin:0}
+.role{font-size:clamp(20px,2.4vw,28px);color:var(--fieldsoft);margin:14px 0 0}
+.life{margin-top:clamp(40px,6vw,80px)}
+.track{position:relative;height:178px}
+.bar{position:absolute;left:0;right:0;top:70px;height:28px;display:flex;font-size:14px;color:var(--barink);line-height:28px;white-space:nowrap}
+.bar span{height:100%;padding-left:10px;overflow:hidden}
+.bar .a{background:var(--early)}
+.bar .b{background:var(--late);flex:1}
+.ev{position:absolute;top:0;height:70px;border-left:1px solid var(--fieldink);padding-left:10px;font-size:14px;line-height:1.3;white-space:nowrap}
+.ev b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1}
+.ev.below{top:98px;height:auto;padding-top:22px}
+.axis{position:relative;height:28px;font-size:14px;color:var(--fieldsoft);font-variant-numeric:tabular-nums;border-top:1px solid color-mix(in srgb,var(--fieldink) 30%,transparent);margin-top:6px}
+.axis span{position:absolute;top:6px;transform:translateX(-50%)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;padding-block:clamp(32px,4.5vw,64px)}
+.sec+.sec{border-top:1px solid var(--rule)}
+.sec h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0}
+.sec h2 small{display:block;font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;letter-spacing:0;color:var(--soft);margin-top:8px}
+.list{list-style:none;margin:0;padding:0}
+.grp h3{font-family:inherit;font-weight:400;font-size:16px;line-height:1.3;color:var(--soft);margin:0 0 8px}
+.grp+.grp{margin-top:32px}
+.list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:19px}
+.list li:first-child{padding-top:4px}
+.list li::before{content:"";width:10px;height:10px;margin-top:.6em;background:var(--bronze);border-radius:50%}
+.list .note{display:block;font-size:16px;color:var(--soft)}
+.stone{background:var(--stone)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:20px 40px}
+.fact{margin:0;font-size:19px}
+.fact .yr{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:56px;line-height:1;color:var(--bronze);margin-bottom:8px}
+.lead{margin:0;font-size:22px;line-height:1.45;max-width:34ch}
+footer{background:var(--field);color:var(--fieldsoft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+footer strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;color:var(--fieldink)}
+@media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.track{height:auto;display:grid;gap:16px;padding-left:18px;border-left:4px solid var(--late)}
+.bar,.axis{display:none}
+.ev,.ev.below{position:static;height:auto;border:0;padding:0;white-space:normal;font-size:16px}
+}
+@media(max-width:600px){
+.list li{font-size:17px}
+.lead{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top gut band">
+  <div class="wrap">
+    <nav aria-label="Huvudmeny">
+      <a class="mark" href="#">Bengt Heinö</a>
+      <ul>
+        <li><a href="#utbildningar">Utbildningar</a></li>
+        <li><a href="#representation">Offentlig representation</a></li>
+        <li><a href="#stipendier">Stipendier</a></li>
+        <li><a href="#undervisning">Undervisning</a></li>
+      </ul>
+    </nav>
+
+    <div class="intro">
+      <h1>Bengt Heinö</h1>
+      <p class="role">skulptör/konstnär</p>
+    </div>
+
+    <div class="life" role="img" aria-label="Tidslinje: född 1945 i Filipstad, uppvuxen i Hällefors, bosatt i Göteborg sedan 1967, kulturstipendier 1972 och 1989">
+      <div class="track" id="track"></div>
+      <div class="axis" id="axis" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="gut">
+    <div class="wrap">
+      <section class="sec" id="utbildningar">
+        <h2>Utbildningar</h2>
+        <ul class="list">
+          <li><span>Tekniska gymnasiet i Örebro<span class="note">byggnadsteknisk utbildning</span></span></li>
+          <li><span>Konstindustriskolans aftonskola<span class="note">1969–1971</span></span></li>
+          <li><span>Valands konstskola<span class="note">1972–1977</span></span></li>
+          <li><span>Göteborgs universitet<span class="note">kulturhistorisk utbildning</span></span></li>
+        </ul>
+      </section>
+
+      <section class="sec" id="representation">
+        <h2>Offentlig representation</h2>
+        <div>
+          <div class="grp">
+            <h3>teckningar &amp; akvareller</h3>
+            <ul class="list">
+              <li><span>Hällefors kommun</span></li>
+              <li><span>Värmlands landsting</span></li>
+              <li><span>Statens konstråd</span></li>
+              <li><span>Västra Götalandsregionen</span></li>
+            </ul>
+          </div>
+          <div class="grp">
+            <h3>skulptur</h3>
+            <ul class="list">
+              <li><span>Göteborgs kommun</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="stone gut" id="stipendier">
+    <div class="wrap sec">
+      <h2>Stipendier</h2>
+      <div class="facts">
+        <p class="fact"><span class="yr">1972</span>Erhållit Hällefors kulturstipendium 1972.</p>
+        <p class="fact"><span class="yr">1989</span>Göteborgs kulturstipendium 1989.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gut" id="undervisning">
+    <div class="wrap sec">
+      <h2>Undervisning</h2>
+      <p class="lead">Har undervisat på Schillerska gymnasiet, estetiska programmet.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="gut band">
+  <div class="wrap">
+    <strong>Bengt Heinö</strong>
+    <span>skulptör/konstnär, Göteborg</span>
+  </div>
+</footer>
+
+<script>
+{
+  const start = 1945;
+  const now = new Date().getFullYear();
+  const pos = y => ((y - start) / (now - start) * 100).toFixed(2) + '%';
+
+  const events = [
+    { y: 1945, t: 'Född i Filipstad,<br>uppvuxen i Hällefors' },
+    { y: 1967, t: 'Bosatt i Göteborg' },
+    { y: 1972, t: 'Hällefors kulturstipendium', below: true },
+    { y: 1989, t: 'Göteborgs kulturstipendium' }
+  ];
+
+  const track = document.getElementById('track');
+  const bar = '<div class="bar" aria-hidden="true">'
+    + '<span class="a" style="width:' + pos(1967) + '">Hällefors</span>'
+    + '<span class="b">Göteborg</span></div>';
+
+  track.innerHTML = bar + events.map(e =>
+    '<div class="ev' + (e.below ? ' below' : '') + '" style="left:' + pos(e.y) + '"><b>' + e.y + '</b>' + e.t + '</div>'
+  ).join('');
+
+  const ticks = [];
+  for (let y = 1950; y <= now - 3; y += 10) ticks.push(y);
+  document.getElementById('axis').innerHTML =
+    ticks.map(y => '<span style="left:' + pos(y) + '">' + y + '</span>').join('');
+}
+</script>
+</body>
+</html>
